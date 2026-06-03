@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: List
+items:
+  - apiVersion: v1
+    kind: ResourceQuota
+    metadata:
+      name: default
+    spec:
+      hard:
+        cpu: "500"
+        memory: 1000Gi
+        pods: "1000"
+        limits.virtaitech.com/gpu: 10
+        limits.virtaitech.com/ratio: 100
+        limits.virtaitech.com/gmem: 8000
+  - apiVersion: v1
+    kind: ResourceQuota
+    metadata:
+      name: orion
+      namespace: orion
+    spec:
+      hard:
+        virtaitech.com/gpu: "1"
+        virtaitech.com/ratio: "50"
+        virtaitech.com/gmem: "4000"
+        requests.virtaitech.com/gpu: 10
+        requests.virtaitech.com/ratio: 100
+        requests.virtaitech.com/gmem: 8000
+        pods: "1000"

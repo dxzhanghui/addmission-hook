@@ -1,0 +1,467 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: orionx-meta
+  namespace: orion
+data:
+  device.json: |-
+    [
+      {
+        "device_type":"GPU",
+        "native_count": "nvidia.com/gpu",
+        "orionx_count": "virtaitech.com/gpu",
+        "orionx_mem": "virtaitech.com/gmem",
+        "orionx_ratio": "virtaitech.com/ratio",
+        "gmem_unit": 1,
+        "ratio_unit": 1
+      },
+      {
+        "device_type":"MLU",
+        "native_count": "cambricon.com/mlu",
+        "orionx_count": "virtaitech.com/mlu",
+        "orionx_mem": "virtaitech.com/mlu-mem",
+        "orionx_ratio": "virtaitech.com/mlu-ratio",
+        "gmem_unit": 1,
+        "ratio_unit": 1
+      },
+      {
+        "device_type":"DCU",
+        "native_count": "amd.com/gpu",
+        "orionx_count": "virtaitech.com/dcu",
+        "orionx_mem": "virtaitech.com/dcu-mem",
+        "orionx_ratio": "virtaitech.com/dcu-ratio",
+        "gmem_unit": 1,
+        "ratio_unit": 1
+      },
+      {
+        "device_type":"NPU",
+        "native_count": "huawei.com/npu",
+        "orionx_count": "virtaitech.com/npu",
+        "orionx_mem": "virtaitech.com/npu-mem",
+        "orionx_ratio": "virtaitech.com/npu-ratio",
+        "gmem_unit": 1,
+        "ratio_unit": 1
+      },
+      {
+        "device_type":"DENGLIN_GPU",
+        "native_count": "denglinai.com/gpu",
+        "orionx_count": "virtaitech.com/denglin-gpu",
+        "orionx_mem": "virtaitech.com/denglin-gpu-mem",
+        "orionx_ratio": "virtaitech.com/denglin-gpu-ratio",
+        "gmem_unit": 1,
+        "ratio_unit": 1
+      },
+      {
+        "device_type":"ILUVATAR_GPU",
+        "native_count": "iluvatar.com/gpu",
+        "orionx_count": "virtaitech.com/iluvatar-gpu",
+        "orionx_mem": "virtaitech.com/iluvatar-gpu-mem",
+        "orionx_ratio": "virtaitech.com/iluvatar-gpu-ratio",
+        "gmem_unit": 1,
+        "ratio_unit": 1
+      },
+      {
+        "device_type":"GCU",
+        "native_count": "enflame.com/gcu",
+        "orionx_count": "virtaitech.com/gcu",
+        "orionx_mem": "virtaitech.com/gcu-mem",
+        "orionx_ratio": "virtaitech.com/gcu-ratio",
+        "gmem_unit": 1,
+        "ratio_unit": 1
+      },
+      {
+        "device_type":"XPU",
+        "native_count": "kunlunxin.com/xpu",
+        "orionx_count": "virtaitech.com/xpu",
+        "orionx_mem": "virtaitech.com/xpu-mem",
+        "orionx_ratio": "virtaitech.com/xpu-ratio",
+        "gmem_unit": 1,
+        "ratio_unit": 1
+      }
+    ]
+  ascend_config.json: |-
+    {
+      "static_virs": {
+        "huawei.com/Ascend310P": {
+          "device_name": "Ascend 310P",
+          "template": "",
+          "ai_core": "8"
+        },
+        "huawei.com/Ascend310P-1c": {
+          "device_name": "Ascend 310P",
+          "template": "vir01",
+          "ai_core": "1"
+        },
+        "huawei.com/Ascend310P-2c": {
+          "device_name": "Ascend 310P",
+          "template": "vir02",
+          "ai_core": "2"
+        },
+        "huawei.com/Ascend310P-2c.1cpu": {
+          "device_name": "Ascend 310P",
+          "template": "vir02_1c",
+          "ai_core": "2"
+        },
+        "huawei.com/Ascend310P-4c": {
+          "device_name": "Ascend 310P",
+          "template": "vir04",
+          "ai_core": "4"
+        },
+        "huawei.com/Ascend310P-4c.3cpu": {
+          "device_name": "Ascend 310P",
+          "template": "vir04_3c",
+          "ai_core": "4"
+        },
+        "huawei.com/Ascend310P-4c.4cpu.dvpp": {
+          "device_name": "Ascend 310P",
+          "template": "vir04_4c_dvpp",
+          "ai_core": "4"
+        },
+        "huawei.com/Ascend310P-4c.3cpu.ndvpp": {
+          "device_name": "Ascend 310P",
+          "template": "vir04_3c_ndvpp",
+          "ai_core": "4"
+        },
+        "huawei.com/Ascend910": {
+          "device_name": "Ascend 910",
+          "template": "",
+          "ai_core": "32"
+        },
+        "huawei.com/Ascend910-2c": {
+          "device_name": "Ascend 910",
+          "template": "vir02",
+          "ai_core": "2"
+        },
+        "huawei.com/Ascend910-4c": {
+          "device_name": "Ascend 910",
+          "template": "vir04",
+          "ai_core": "4"
+        },
+        "huawei.com/Ascend910-8c": {
+          "device_name": "Ascend 910",
+          "template": "vir08",
+          "ai_core": "8"
+        },
+        "huawei.com/Ascend910-16c": {
+          "device_name": "Ascend 910",
+          "template": "vir16",
+          "ai_core": "16"
+        },
+        "huawei.com/Ascend910-5c.1cpu.8g": {
+          "device_name": "Ascend 910",
+          "template": "vir05_1c_8g",
+          "ai_core": "5"
+        },
+        "huawei.com/Ascend910-5c.1cpu.16g": {
+          "device_name": "Ascend 910",
+          "template": "vir05_1c_16g",
+          "ai_core": "5"
+        },
+        "huawei.com/Ascend910-6c.1cpu.16g": {
+          "device_name": "Ascend 910",
+          "template": "vir06_1c_16g",
+          "ai_core": "6"
+        },
+        "huawei.com/Ascend910-10c.3cpu.16g": {
+          "device_name": "Ascend 910",
+          "template": "vir10_3c_16g",
+          "ai_core": "10"
+        },
+        "huawei.com/Ascend910-10c.3cpu.16g.ndvpp": {
+          "device_name": "Ascend 910",
+          "template": "vir10_3c_16g_nm",
+          "ai_core": "10"
+        },
+        "huawei.com/Ascend910-10c.3cpu.32g": {
+          "device_name": "Ascend 910",
+          "template": "vir10_3c_32g",
+          "ai_core": "10"
+        },
+        "huawei.com/Ascend910-10c.4cpu.16g.dvpp": {
+          "device_name": "Ascend 910",
+          "template": "vir10_3c_16g_nm",
+          "ai_core": "10"
+        },
+        "huawei.com/Ascend910-12c.3cpu.32g": {
+          "device_name": "Ascend 910",
+          "template": "vir12_3c_32g",
+          "ai_core": "12"
+        },
+        "huawei.com/Ascend910-3c.1cpu.8g": {
+          "device_name": "Ascend 910",
+          "template": "vir03_1c_8g",
+          "ai_core": "3"
+        }
+      },
+      "dynamic_table_header": {
+        "vnpu-level": ["low", "high"],
+        "vnpu-dvpp": ["null", "yes", "no"],
+        "ring-controller.atlas": ["ascend-310P"]
+      },
+      "dynamic_table_line": [
+        {
+          "vnpu-level": "",
+          "vnpu-dvpp": "",
+          "ring-controller.atlas": "ascend-310P",
+          "numberRegexp": "^1$",
+          "template": "vir01",
+          "device_name": "Ascend 310P"
+        },
+        {
+          "vnpu-level": "low",
+          "vnpu-dvpp": "",
+          "ring-controller.atlas": "ascend-310P",
+          "numberRegexp": "^2$",
+          "template": "vir02_1c",
+          "device_name": "Ascend 310P"
+        },
+        {
+          "vnpu-level": "",
+          "vnpu-dvpp": "",
+          "ring-controller.atlas": "ascend-310P",
+          "numberRegexp": "^2$",
+          "template": "vir02",
+          "device_name": "Ascend 310P"
+        },
+        {
+          "vnpu-level": "",
+          "vnpu-dvpp": "yes",
+          "ring-controller.atlas": "ascend-310P",
+          "numberRegexp": "^4$",
+          "template": "vir04_4c_dvpp",
+          "device_name": "Ascend 310P"
+        },
+        {
+          "vnpu-level": "",
+          "vnpu-dvpp": "no",
+          "ring-controller.atlas": "ascend-310P",
+          "numberRegexp": "^4$",
+          "template": "vir04_3c_ndvpp",
+          "device_name": "Ascend 310P"
+        },
+        {
+          "vnpu-level": "low",
+          "vnpu-dvpp": "",
+          "ring-controller.atlas": "ascend-310P",
+          "numberRegexp": "^4$",
+          "template": "vir04_3c",
+          "device_name": "Ascend 310P"
+        },
+        {
+          "vnpu-level": "",
+          "vnpu-dvpp": "",
+          "ring-controller.atlas": "ascend-310P",
+          "numberRegexp": "^4$",
+          "template": "vir04",
+          "device_name": "Ascend 310P"
+        },
+        {
+          "vnpu-level": "",
+          "vnpu-dvpp": "",
+          "ring-controller.atlas": "ascend-310P",
+          "numberRegexp": "310PComplete",
+          "template": "",
+          "device_name": "Ascend 310P"
+        }
+      ]
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orionx-k8s-admission-webhooks
+  namespace: orionx
+  labels:
+    app: orionx-k8s-admission-webhooks
+spec:
+  replicas: 2 # keep it >=2. If the single pod crash, it will block restart new pod
+  selector:
+    matchLabels:
+      app: orionx-k8s-admission-webhooks
+  template:
+    metadata:
+      labels:
+        app: orionx-k8s-admission-webhooks
+    spec:
+      containers:
+        - name: orionx-k8s-admission-webhooks
+          image: hub.virtaitech.com/orionx/dev/orionx-k8s-admission-webhooks:v3.1.2
+          imagePullPolicy: Always
+          env:
+            - name: ORION_CONTROLLER
+              value: orionx-controller:9123
+            - name: ORION_HOST_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            - name: TLS_CERT_FILE
+              value: /etc/certs/tls.crt
+            - name: TLS_KEY_FILE
+              value: /etc/certs/tls.key
+            - name: ORION_VGPU_RESNAME
+              value: "virtaitech.com/gpu"
+            - name: ORION_RATIO_RESNAME
+              value: "virtaitech.com/ratio"
+            - name: ORION_AQOS_GUARANTEED_RATIO_RESNAME
+              value: "virtaitech.com/aqos-guaranteed-ratio"
+            - name: ORION_AQOS_BESTEFFORT_RATIO_RESNAME
+              value: "virtaitech.com/aqos-best-effort-ratio"
+            - name: ORION_GMEM_RESNAME
+              value: "virtaitech.com/gmem"
+            - name: NVIDIA_GPU_RESNAME
+              value: "nvidia.com/gpu"
+            - name: POD_ENV_KEY_VALUE
+              value: '{"ORION_SCHEDULE_RULE":"local-first","ORION_CROSS_NODE":"F","ORION_RESERVED":"T","ORION_EXPORT_CMD":"env | grep ORION && orion-smi -j"}'
+            - name: POD_ENV_FIELD_REF
+              value: '{"ORION_K8S_POD_NAME":"metadata.name","ORION_MON_POD_NAME":"metadata.name","ORION_K8S_POD_UID":"metadata.uid","ORION_K8S_POD_NS":"metadata.namespace","ORION_GROUP_ID":"metadata.uid","ORION_CLIENT_ID":"metadata.uid"}'
+            - name: POD_FORCE_ENV_GPU_RESOURCE
+              value: "true"
+            - name: POD_FORCE_ENV_RESERVED_VGPU_ENV
+              value: "false"
+            - name: POD_SCHEDULER_ORION
+              value: "orionx-scheduler"
+            - name: POD_SCHEDULER_NVIDIA
+              value: "orionx-scheduler"
+            - name: POD_CMD_POST_START # post start hook
+              value: "echo execute orion-client-installer"
+            - name: POD_INJECT_VOLUME_NAME
+              value: ""
+            - name: POD_ENV_OVERWRITE
+              value: '{"NVIDIA_VISIBLE_DEVICES":"void"}'
+            - name: POD_ENV_OVERWRITE_FILTER
+              value: '{"app_label_prefix": ["orionx"], "labels": ["gemini"], "pod_name_contains": ["orion-server", "orion-exporter"], "namespaces": ["orionx"]}'
+            - name: QUOTA_SYNC_NAME
+              value: "" # use the ResourceQuota setting name same as the namespace
+            - name: QUOTA_SYNC_LABEL
+              value: ""
+            - name: QUOTA_ENABLE_SYNC
+              value: "1" # set orion resource quota from namespace ResourceQuota
+            - name: POD_RESOURCE_ORION_TRANSFORM
+              value: '{"tencent.com/vcuda-core:":"virtaitech.com/gpu"}'
+          ports:
+            - containerPort: 443
+          volumeMounts:
+            - name: tls-certs
+              mountPath: /etc/certs
+              readOnly: true
+            - mountPath: /etc/orion/orion-admission-hooks
+              name: device-meta
+              readOnly: true
+          resources:
+            requests:
+              memory: 128Mi
+              cpu: 50m
+            limits:
+              memory: 512Mi
+              cpu: 200m
+          livenessProbe:
+            httpGet:
+              scheme: HTTPS
+              path: /healthz
+              port: 443
+            periodSeconds: 60
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              scheme: HTTPS
+              path: /readyz
+              port: 443
+            initialDelaySeconds: 1
+            periodSeconds: 20
+            failureThreshold: 3
+      volumes:
+        - name: tls-certs
+          secret:
+            secretName: orionx-k8s-admission-webhooks-tls
+        - configMap:
+            defaultMode: 420
+            name: orionx-meta
+          name: device-meta
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: orionx-k8s-admission-webhooks-tls
+  namespace: orionx
+type: kubernetes.io/tls
+data:
+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUYvekNDQStlZ0F3SUJBZ0lCQVRBTkJna3Foa2lHOXcwQkFRc0ZBREIwTVFzd0NRWURWUVFHRXdKRFRqRVEKTUE0R0ExVUVDQXdIUW1WcGFtbHVaekVRTUE0R0ExVUVCd3dIUW1WcGFtbHVaekVUTUJFR0ExVUVDZ3dLZG1seQpkR0ZwZEdWamFERVRNQkVHQTFVRUN3d0tkbWx5ZEdGcGRHVmphREVYTUJVR0ExVUVBd3dPZG1seWRHRnBkR1ZqCmFDNWpiMjB3SGhjTk1qTXdNekl5TURjeU5UQXhXaGNOTXpNd016RTVNRGN5TlRBeFdqQjhNUXN3Q1FZRFZRUUcKRXdKRFRqRVFNQTRHQTFVRUNBd0hRbVZwYW1sdVp6RVFNQTRHQTFVRUJ3d0hRbVZwYW1sdVp6RVhNQlVHQTFVRQpDZ3dPZG1seWRHRnBkR1ZqYUM1amIyMHhGekFWQmdOVkJBc01EblpwY25SaGFYUmxZMmd1WTI5dE1SY3dGUVlEClZRUUREQTUyYVhKMFlXbDBaV05vTG1OdmJUQ0NBU0l3RFFZSktvWklodmNOQVFFQkJRQURnZ0VQQURDQ0FRb0MKZ2dFQkFOMGhjOUpSS2EyWlhrdXNSeWcwVTNZbGQ0V1lHUzhoT2RCNDlLVDhYNExFNEUyUHNweUZtbjBOSjZoUwo5V0tvUGZHRnBMTllJMTd0NXlRbTI1TDNEWFVadWt2REVra0lOSGRSVDZTdEIxdmxUMFBOVDBvK28yK0xjWHJrCmNEVmo1aktJTmFZRmZIYXBZWFVia2tjYnRBbmNpMUh5WUFLd3JYU3ByWHBVMW5aWHhMa1lSdDhGWDFpbEwrMTIKZGdXZVNtQjJXK09FbFIySWh5NUMrRXAwRnVsUDFid1pGMDNPM2ZHL0IzclUxS3QrTnIvTTEyakFEZ2FGV2dCTAp3aExBY2haZzF4MklEL0w5ZzE2UUsyMzZINGJFbUNsYjZDb0t4RzRDN3BDWnFtaS9wbVc4ZlBXWjk4Rm9GUXJjCmpuN3dPQ1hDTGNrN0VpQis3cC9vb3RMOVpVMENBd0VBQWFPQ0FaSXdnZ0dPTUFrR0ExVWRFd1FDTUFBd0N3WUQKVlIwUEJBUURBZ1F3TUJNR0ExVWRKUVFNTUFvR0NDc0dBUVVGQndNQk1JSUJYUVlEVlIwUkJJSUJWRENDQVZDQwpHMjl5YVc5dUxXRmtiV2x6YzJsdmJpMW9iMjlyY3k1dmNtbHZib0lmYjNKcGIyNHRZV1J0YVhOemFXOXVMV2h2CmIydHpMbTl5YVc5dUxuTjJZNEluYjNKcGIyNHRZV1J0YVhOemFXOXVMV2h2YjJ0ekxtOXlhVzl1TG5OMll5NWoKYkhWemRHVnlnaTF2Y21sdmJpMWhaRzFwYzNOcGIyNHRhRzl2YTNNdWIzSnBiMjR1YzNaakxtTnNkWE4wWlhJdQpiRzlqWVd5Q0pHOXlhVzl1ZUMxck9ITXRZV1J0YVhOemFXOXVMWGRsWW1odmIydHpMbTl5YVc5dWVJSW9iM0pwCmIyNTRMV3M0Y3kxaFpHMXBjM05wYjI0dGQyVmlhRzl2YTNNdWIzSnBiMjU0TG5OMlk0SXdiM0pwYjI1NExXczQKY3kxaFpHMXBjM05wYjI0dGQyVmlhRzl2YTNNdWIzSnBiMjU0TG5OMll5NWpiSFZ6ZEdWeWdqWnZjbWx2Ym5ndAphemh6TFdGa2JXbHpjMmx2YmkxM1pXSm9iMjlyY3k1dmNtbHZibmd1YzNaakxtTnNkWE4wWlhJdWJHOWpZV3d3CkRRWUpLb1pJaHZjTkFRRUxCUUFEZ2dJQkFDWjJKU1NaV3J3YWVEbVdkM1U0ZytkUUd2ajlJMklmUDBMMnVERTkKTUx2dkZHZklpaVM5a3Jvd3hTUGF2cy83Z0Q1RklrN0JLM2ZNUnFYK3RYYit4bDFuV01rbDRaTytuSzZpbE9rNApHdEFJcVk3dmY5M0kzMkRWOWN2Z2E4VU03K0w0dFhoQmwwek1GcTR3dGNBUXZlZVZoSjFtZUd5dDh6RHpIak9BClhSVnh3TXliR01DL1FZZm5GSTgwdVBjTUh1K0RtR3o4NEMyNmxXbVl2UjJ4cXNsMUVkZ2ZvK2Fhb1gyR2pjNE0Kbmk1THROU1g3ZFlWSHkxUWFjTDlZTE9oSHlhU0o4VkNGcWIyUmhiYjdiNnJiVXFsNHUwckp4L2VydzFrTFJqUwpLVzE2WXJ1TDNTbjFKV0FYS3JMWDY2NEJLdTlkL013c05WeWIrZEFmdVJEUGV1M0VxTjZLS01Ed0MyMWVNSnY1ClduNEVxWlU4Zm01QVF5anZtVm1oMDFyWWc5U21naGEwVld0cmhjdXhlcHpmRU5PYVZRdjZPZ0svRXlZQUFralQKcTR3OVVyUkF0aEpJd04ydm9MZVdCRGM0amJsMitYOTdDVDZHaGpmQ3dZWGRwbFBuSjI4WVY2RWtLOGxIcDdBdworbFFJQTFnTHYyaUI1djFKN2xYNWtLWThwbTZvRDZSaXczT3JXY1p4b3pYVzB1QlRFaVFYZFR6Z1Fab0d3QXNQCmF2Z1dVV2c0UjBEZEo0eEhzU1RLYlFqQWExVFgvM3hvUjRmb25JMks0NERpR3luSm40b0lpZlUvZmJabWM3S2cKSVVyYjZLQ0VZUlppdi9RQWdvVVE2dnVSSW9vYWd6aTdYSUczTkkxUk5VVXNYNDltSWRQbC9jaGp2dTBTVW8rKwpHOTBCCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+  tls.key: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFcEFJQkFBS0NBUUVBM1NGejBsRXByWmxlUzZ4SEtEUlRkaVYzaFpnWkx5RTUwSGowcFB4ZmdzVGdUWSt5Cm5JV2FmUTBucUZMMVlxZzk4WVdrczFnalh1M25KQ2Jia3ZjTmRSbTZTOE1TU1FnMGQxRlBwSzBIVytWUFE4MVAKU2o2amI0dHhldVJ3TldQbU1vZzFwZ1Y4ZHFsaGRSdVNSeHUwQ2R5TFVmSmdBckN0ZEttdGVsVFdkbGZFdVJoRwozd1ZmV0tVdjdYWjJCWjVLWUhaYjQ0U1ZIWWlITGtMNFNuUVc2VS9WdkJrWFRjN2Q4YjhIZXRUVXEzNDJ2OHpYCmFNQU9Cb1ZhQUV2Q0VzQnlGbURYSFlnUDh2MkRYcEFyYmZvZmhzU1lLVnZvS2dyRWJnTHVrSm1xYUwrbVpieDgKOVpuM3dXZ1ZDdHlPZnZBNEpjSXR5VHNTSUg3dW4raWkwdjFsVFFJREFRQUJBb0lCQUVyZVlhV0t2MDY4aDVXZApiYllxQ1R3T01XcDA5Y25rT1B2aGlBczRPMm8rR0NlS2lKSEFGbTlTZmVQYXVxUTlqRU55MlRHem5MNHVWRDBFClB3R0NUZmNnejllSTQyOEFyU3JjeDlkY2tncEdHRkUvZVNJTkZTN1dDb1R1UlNOK2dGa0pqd2g0QVF6NENqd3AKS3B5U3Y2RTdINXlPTUgyWXJoRzZ4VGFPOU5HNkFsUjJXd3R4NlAxNG5wajZEdDZ2ZlRsNmZNTmNYaUlBazg2Vgpld3h6Yk52SWd0L1ZhemRxeGhBMy9UUWxrcHgzbjFZaFdUU0FGNUJkeWVoYzl6RFZ0QWhhRmY5YjhhYkpiQ0U3CnhNbFJWNHlHeGRzdEtySG1JVTZGZ3owaDBKRmdDOEdGTElRbkVkTFNKZ2h2OVdIcHVWb08zdlBXWGVLR1dqMGUKK1FvRzB3MENnWUVBK3ZMYllaT09lSnk3ZzFqc1NhT1l4OXVDdjltUExQS29zYTNvMnFjU2Y3emtVSTFVQmFHVQpNRkdPVTN0YXd5bjAzTW1Pc3JLb3lveWNMQ1lydjFOZjFJS0l6SGkzR1Bya3JtYWQvVTRjM3N3ZXFDV1ZsNU95CjlPS1FmTXREdUh4YXFZOE8rR0lzY3BYemUzSGl4azFyNHlhWnhEV1R2RFN2MDlLVXZJVVRFU3NDZ1lFQTRaVHgKWGZRZ3hVNWs2Z3MzUWNhaU81eWVLWER3UjFiNUdrN0MrSFJXb0dhaDkrMmRsb2FzOHZucU1iSFlZMSswNVM5SgpXbzZ3RCtrMDVSaXVkR295K2NoV1J6S2NGdUpmR3pNaUhnR0ZFMEF6SFV5TkpqTGIvWmdKU1FDWEpUMG80SWY3CnFNTzBWZ3FXRDBoQzMxK01uODZHbWpXcTVHNHpReVJ4YSszRDkyY0NnWUVBOVlqSFkrcVhIS1hseG5jc0FrVWkKaUhIYnRWRHVDTUdJa3dpZzY4ZEtqMWRIWVJWVzM0ZWYwY01LYWQ0cENRbTFQbzJycEdhd1JqWmIyOHFoUlRzVAphWDhxMEQxUWtRMXkwTDB3MmhZaW8wKytzekRLOUJzY253Uks4UCtFekM1SUd0MFJmYSs0NDRpYVNlODlQbCtrCkx3V21yOWJvTE42MEpxSkV5MHU5UXk4Q2dZRUFuMjNTd0tJL1h2TXU0ektXRlFpN3RBSFd6bGNobW1uZm1EWSsKR2JhdldxSHVxdmptdlhIbFhidy9SbXY1RVJLZEdMVTQxS1d2elM3MjBVdUdVSVNXRG04R2V6OUxqZWpqYXFmUwozdjRYL1NrTWR4S1pWM3Z1ZXVZdStjZFBDMlNVTlV3bUVucHVRN2tyb1JWakhkZTczVjNyUjZYU1o2dHkwMnM0Ck5oMU91TlVDZ1lCaUk3NHF3ak95WFRkamRtaTZxMEFIdEdnRDM3TSs0dWFWV0hOaW5iVkdVVUZNQzZ2OW5VR2sKQzRuWEJFcXNDWEpmZzZHQ0tvRVpMRnFEK091OE9SeWxmc1crWlNEOEF6cEJCcEpHdzJES3RaR283d2I3WFYvdwpIbFpkSXZ1cFBHdktXdjY0Vm1jTU9WTUVFRWErWDVINTlsT0xrdHNRbEdLTFN6djZzTG1icXc9PQotLS0tLUVORCBSU0EgUFJJVkFURSBLRVktLS0tLQo=
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orionx-k8s-admission-webhooks
+  namespace: orionx
+  labels:
+    app: orionx-k8s-admission-webhooks
+spec:
+  ports:
+    - port: 443
+      targetPort: 443
+  selector:
+    app: orionx-k8s-admission-webhooks
+
+---
+# k8s >= 1.16
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingWebhookConfiguration
+metadata:
+  name: orionx-k8s-admission-webhooks
+  labels:
+    app: orionx-k8s-admission-webhooks
+webhooks:
+  - name: mutate-env.pod.orionx
+    clientConfig:
+      service:
+        name: orionx-k8s-admission-webhooks
+        namespace: orionx
+        path: /admission/pod/mutate
+      # url: https://127.0.0.1/admission/pod/mutate
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUZ1RENDQTZDZ0F3SUJBZ0lFQXljcmVUQU5CZ2txaGtpRzl3MEJBUXNGQURCME1Rc3dDUVlEVlFRR0V3SkQKVGpFUU1BNEdBMVVFQ0F3SFFtVnBhbWx1WnpFUU1BNEdBMVVFQnd3SFFtVnBhbWx1WnpFVE1CRUdBMVVFQ2d3SwpkbWx5ZEdGcGRHVmphREVUTUJFR0ExVUVDd3dLZG1seWRHRnBkR1ZqYURFWE1CVUdBMVVFQXd3T2RtbHlkR0ZwCmRHVmphQzVqYjIwd0lCY05NakF3T0RFeE1EWXhNekF5V2hnUE1qQTNNREE0TURJd05qRXpNREphTUhReEN6QUoKQmdOVkJBWVRBa05PTVJBd0RnWURWUVFJREFkQ1pXbHFhVzVuTVJBd0RnWURWUVFIREFkQ1pXbHFhVzVuTVJNdwpFUVlEVlFRS0RBcDJhWEowWVdsMFpXTm9NUk13RVFZRFZRUUxEQXAyYVhKMFlXbDBaV05vTVJjd0ZRWURWUVFECkRBNTJhWEowWVdsMFpXTm9MbU52YlRDQ0FpSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnSVBBRENDQWdvQ2dnSUIKQUwrWVIxR1dIUElLWlc5TzFPK3FRa3J4bGFkU1kxN3RIN05pSm9NVHpyV0RxRE85OTFjMzBPSlQ0TFRoMXZwYwpLZGRHZGlIbFJLOEd0RG1sV3RNQ0ZuS2Z1ano0S2pqdG5tTVQzWWJ6YUtOWUpQRnAzMGhnekQzREFpZk15MGtkCmlkVEI0OHF5ek1ZbzBhcnJlcXIwWUUxelE4bGhJSC9pTEFnTDJlNnhCN0M0bFRROWR6aFJEVEhhSjg3N0ExcWsKL1dnMWxmcE1Xc1BFY3REUlNrWXdZbk9pZStSeXN1ZDVRc2p1STJsZ2FWV25zSlQvVWoyUFNKeWhXTVhkeWhIbQpIV3BmMFEyTkx5YXdRVDZKd3I4MTVtcDRrVC9ETkNtbFBPMDlLTDk3TEdDMDNNNGUyUTZqOUtrQm1xODRxS3pICnB4bDBqcWVaWW1DenlocS9pdUQ2WGVLWUFPSVdYMU5kb2lQbkF0ZVlKSjlSRXczbEF5cmp3WUJtb3o4VlFqMVcKYU1qSlA4VUpJaFk5ZDE0TXVJVUlORng5YVE2RE1UcU9EMVllVlBjZjltUmFKbndtM2VmTUZWandIb3RQV2lUOAo2OVNFUGprZldOT2M2NzJINS9PTTFPOUt2bmZmY3JHcDB4NXg2US85YXdSc1VVb3dtNVBBVmoyRktGR1dLY3ZTCkNzV3lSQzFhYjJTV2xIK2pONEZiK2lmL3lGOFpTOEw5RWdWSW1vblVLQ09xaXZlQVA3U3pCN09LNlpnRjBWZlQKQ3EvaVFubVFXd1ZOQk91Rk12WXV2VG5KZDVpYUgwcGhhNXhHanlueU1odzk1N2tmN2lEMHoyRCtvZ21FeTJUMgpNampSbXlWSVZ5ZEpzWENKVGNzY252ZGJEWDRTbkdRYmtHYzJqK05Ca09rOUFnTUJBQUdqVURCT01CMEdBMVVkCkRnUVdCQlRhT2FQdVhtdExEVEpWdisrVllCaVFyOWdIQ1RBZkJnTlZIU01FR0RBV2dCVGFPYVB1WG10TERUSlYKdisrVllCaVFyOWdIQ1RBTUJnTlZIUk1FQlRBREFRSC9NQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUNBUUJEakhZRAo0emlGK0dBRURDQ3BzMko1cEpMMHlEbURCT0Q0S0hjeDJoN0JhUGlzQ0V1MkZKU1RHbnZRU2tLRUxBZTNGVEZsClkrUFpjQ1E3N3Rnb3Qxa2FhZkZJMVhVZXpSTHN6UUxLdUhra0FJeGJ2a0lsdkg1UnhjSDlnNy9UQ29QOWE0OTYKWVM3NTZFU3h2L0V1clIxWkx6MzRFNnJncmlMSmpIYVI4S1VCUHNKUEh2cFZqOFR2T3NWVzVBUG4ybmJwS1Z4SgplRmNYS3BtS0pQSml5MXJMQldBSG9DRUNsY05JNS9TOXZSb2tvUDBXcUY5bmVRdVhwTXYwTU9MSUJLTmZwcGs2CnByaTQyUnhSUEJDZnhoYzNRQkhFRHJSMVViWW40RitNMDdXWDhoYkxVN1ZEMmRsbSt1bU1PdkpDaklHYnFIVmYKMWM3VW96c3pGZXVWUU5oTERReUEzWG95Lzd3aE44ODVhMkRPT1pHTGg0dUUvVEh2WlB1MWRVaUtUNjhtck1ZcwozSThPNmZUZElrd1JmOEVzMVg2cmJxejJhM0VSdk5RQTVGSGVSZ0FmUDFvVU9kM2dONitxY1dpYXhScG11dVpPCmRMNVU3N29yNXFTWGFIaVN2UDJodlBtazRLUlZrZDBvRkVONUZBb05zVEQyWEUvWTh2VDNybm5kSGpoSmhTUHoKYmN4MTZQUk1UdHcyNVN6VmRhTFZYcEJYR2VyYzlNa0ZWQnpNUW9zVWduNmd2UWptR3JrTEFKUjZRRGJYZDZETgpRMEY4ait5QjBQUHM2VVRQK0RhMndkKzJhbVlZQ1NwdHpScGduem9tV1U4ZWFXWHhBcGxiS0VyV3VwUHJKL25oCmZuaDJGOG1TQkRlWDFxUjhrWjVnNE9hUzlzTjJOVnZPbFo4QmtnPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+    rules:
+      - operations: ["CREATE"]
+        apiGroups: [""]
+        apiVersions: ["v1"]
+        resources: ["pods"]
+    objectSelector:
+      matchExpressions:
+        - key: app
+          operator: NotIn
+          values:
+            - orionx-k8s-admission-webhooks
+            - orionx-gui-controller-all-in-one
+            - orionx-controller
+    sideEffects: "None"
+    admissionReviewVersions: ["v1"]
+    # namespaceSelector:
+    #   matchLabels:
+    #     orionx-k8s-admission-webhooks: "enabled"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingWebhookConfiguration
+metadata:
+  name: orionx-k8s-admission-webhooks
+  labels:
+    app: orionx-k8s-admission-webhooks
+webhooks:
+  - name: sync-quota.pod.orionx
+    clientConfig:
+      service:
+        name: orionx-k8s-admission-webhooks
+        namespace: orionx
+        path: /admission/resource-quota/validate
+      # url: https://127.0.0.1/admission/resource-quota/validate
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUZ1RENDQTZDZ0F3SUJBZ0lFQXljcmVUQU5CZ2txaGtpRzl3MEJBUXNGQURCME1Rc3dDUVlEVlFRR0V3SkQKVGpFUU1BNEdBMVVFQ0F3SFFtVnBhbWx1WnpFUU1BNEdBMVVFQnd3SFFtVnBhbWx1WnpFVE1CRUdBMVVFQ2d3SwpkbWx5ZEdGcGRHVmphREVUTUJFR0ExVUVDd3dLZG1seWRHRnBkR1ZqYURFWE1CVUdBMVVFQXd3T2RtbHlkR0ZwCmRHVmphQzVqYjIwd0lCY05NakF3T0RFeE1EWXhNekF5V2hnUE1qQTNNREE0TURJd05qRXpNREphTUhReEN6QUoKQmdOVkJBWVRBa05PTVJBd0RnWURWUVFJREFkQ1pXbHFhVzVuTVJBd0RnWURWUVFIREFkQ1pXbHFhVzVuTVJNdwpFUVlEVlFRS0RBcDJhWEowWVdsMFpXTm9NUk13RVFZRFZRUUxEQXAyYVhKMFlXbDBaV05vTVJjd0ZRWURWUVFECkRBNTJhWEowWVdsMFpXTm9MbU52YlRDQ0FpSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnSVBBRENDQWdvQ2dnSUIKQUwrWVIxR1dIUElLWlc5TzFPK3FRa3J4bGFkU1kxN3RIN05pSm9NVHpyV0RxRE85OTFjMzBPSlQ0TFRoMXZwYwpLZGRHZGlIbFJLOEd0RG1sV3RNQ0ZuS2Z1ano0S2pqdG5tTVQzWWJ6YUtOWUpQRnAzMGhnekQzREFpZk15MGtkCmlkVEI0OHF5ek1ZbzBhcnJlcXIwWUUxelE4bGhJSC9pTEFnTDJlNnhCN0M0bFRROWR6aFJEVEhhSjg3N0ExcWsKL1dnMWxmcE1Xc1BFY3REUlNrWXdZbk9pZStSeXN1ZDVRc2p1STJsZ2FWV25zSlQvVWoyUFNKeWhXTVhkeWhIbQpIV3BmMFEyTkx5YXdRVDZKd3I4MTVtcDRrVC9ETkNtbFBPMDlLTDk3TEdDMDNNNGUyUTZqOUtrQm1xODRxS3pICnB4bDBqcWVaWW1DenlocS9pdUQ2WGVLWUFPSVdYMU5kb2lQbkF0ZVlKSjlSRXczbEF5cmp3WUJtb3o4VlFqMVcKYU1qSlA4VUpJaFk5ZDE0TXVJVUlORng5YVE2RE1UcU9EMVllVlBjZjltUmFKbndtM2VmTUZWandIb3RQV2lUOAo2OVNFUGprZldOT2M2NzJINS9PTTFPOUt2bmZmY3JHcDB4NXg2US85YXdSc1VVb3dtNVBBVmoyRktGR1dLY3ZTCkNzV3lSQzFhYjJTV2xIK2pONEZiK2lmL3lGOFpTOEw5RWdWSW1vblVLQ09xaXZlQVA3U3pCN09LNlpnRjBWZlQKQ3EvaVFubVFXd1ZOQk91Rk12WXV2VG5KZDVpYUgwcGhhNXhHanlueU1odzk1N2tmN2lEMHoyRCtvZ21FeTJUMgpNampSbXlWSVZ5ZEpzWENKVGNzY252ZGJEWDRTbkdRYmtHYzJqK05Ca09rOUFnTUJBQUdqVURCT01CMEdBMVVkCkRnUVdCQlRhT2FQdVhtdExEVEpWdisrVllCaVFyOWdIQ1RBZkJnTlZIU01FR0RBV2dCVGFPYVB1WG10TERUSlYKdisrVllCaVFyOWdIQ1RBTUJnTlZIUk1FQlRBREFRSC9NQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUNBUUJEakhZRAo0emlGK0dBRURDQ3BzMko1cEpMMHlEbURCT0Q0S0hjeDJoN0JhUGlzQ0V1MkZKU1RHbnZRU2tLRUxBZTNGVEZsClkrUFpjQ1E3N3Rnb3Qxa2FhZkZJMVhVZXpSTHN6UUxLdUhra0FJeGJ2a0lsdkg1UnhjSDlnNy9UQ29QOWE0OTYKWVM3NTZFU3h2L0V1clIxWkx6MzRFNnJncmlMSmpIYVI4S1VCUHNKUEh2cFZqOFR2T3NWVzVBUG4ybmJwS1Z4SgplRmNYS3BtS0pQSml5MXJMQldBSG9DRUNsY05JNS9TOXZSb2tvUDBXcUY5bmVRdVhwTXYwTU9MSUJLTmZwcGs2CnByaTQyUnhSUEJDZnhoYzNRQkhFRHJSMVViWW40RitNMDdXWDhoYkxVN1ZEMmRsbSt1bU1PdkpDaklHYnFIVmYKMWM3VW96c3pGZXVWUU5oTERReUEzWG95Lzd3aE44ODVhMkRPT1pHTGg0dUUvVEh2WlB1MWRVaUtUNjhtck1ZcwozSThPNmZUZElrd1JmOEVzMVg2cmJxejJhM0VSdk5RQTVGSGVSZ0FmUDFvVU9kM2dONitxY1dpYXhScG11dVpPCmRMNVU3N29yNXFTWGFIaVN2UDJodlBtazRLUlZrZDBvRkVONUZBb05zVEQyWEUvWTh2VDNybm5kSGpoSmhTUHoKYmN4MTZQUk1UdHcyNVN6VmRhTFZYcEJYR2VyYzlNa0ZWQnpNUW9zVWduNmd2UWptR3JrTEFKUjZRRGJYZDZETgpRMEY4ait5QjBQUHM2VVRQK0RhMndkKzJhbVlZQ1NwdHpScGduem9tV1U4ZWFXWHhBcGxiS0VyV3VwUHJKL25oCmZuaDJGOG1TQkRlWDFxUjhrWjVnNE9hUzlzTjJOVnZPbFo4QmtnPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+    rules:
+      - operations: ["CREATE", "UPDATE", "DELETE"]
+        apiGroups: [""]
+        apiVersions: ["v1"]
+        resources: ["resourcequotas"]
+    sideEffects: "None"
+    admissionReviewVersions: ["v1"]
+    # namespaceSelector:
+    #   matchLabels:
+    #     orionx-k8s-admission-webhooks: "enabled"
